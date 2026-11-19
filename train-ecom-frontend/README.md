@@ -1,27 +1,147 @@
-# TrainEcomFrontend
+# TrainEcom Frontend
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.2.21.
+An Angular 18 e-commerce frontend for customers, vendors, and administrators. It provides product discovery and shopping flows, role-based management dashboards, order processing, notifications, reports, and account settings.
 
-## Development server
+## Features
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+- Customer shopping: browse products, cart, checkout, order history, wishlist, reviews, and profile management
+- Vendor portal: dashboard, product and order management, profile, users, and notifications
+- Admin portal: dashboard, products, brands, categories, users, orders, reports, settings, and notifications
+- Authentication with route guards and HTTP interceptors
+- NgRx-based application state management and effects
+- Angular Material and Bootstrap-based responsive UI
+- Chart-based dashboards and reports
+- Lazy-loaded feature modules
 
-## Code scaffolding
+## Tech stack
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+- Angular 18
+- TypeScript 5.5
+- Angular Router and Angular Material
+- NgRx Store and Effects
+- RxJS 7
+- Bootstrap 5 and Bootstrap Icons
+- Chart.js and ng2-charts
+- Karma and Jasmine
 
-## Build
+## Prerequisites
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+- Node.js (use a version compatible with Angular 18)
+- npm
+- Angular CLI
 
-## Running unit tests
+Install the Angular CLI globally if it is not already available:
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+```bash
+npm install -g @angular/cli
+```
 
-## Running end-to-end tests
+## Getting started
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+1. Open a terminal in the project directory:
 
-## Further help
+   ```bash
+   cd train-ecom-frontend
+   ```
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+2. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+3. Start the development server:
+
+   ```bash
+   npm start
+   ```
+
+4. Open `http://localhost:4200/`.
+
+## API configuration
+
+The backend API URL is configured in `src/environments/environment.ts`:
+
+```ts
+export const environment = {
+  production: false,
+  apiBaseUrl: 'https://ecomm-cddbdhgwe9feadgw.centralindia-01.azurewebsites.net/api'
+};
+```
+
+For local backend development, replace `apiBaseUrl` with your local API URL, for example:
+
+```text
+http://localhost:5009/api
+```
+
+## Available scripts
+
+| Command | Description |
+| --- | --- |
+| `npm start` | Start the Angular development server |
+| `npm run build` | Create a production build |
+| `npm run watch` | Build continuously with the development configuration |
+| `npm test` | Run unit tests with Karma |
+| `npx ng serve --configuration development` | Start in the explicit development configuration |
+| `npx ng generate component component-name` | Generate a new component |
+
+Generated build files are written to `dist/train-ecom-frontend/`.
+
+## Application routes
+
+The application has separate protected areas for each role:
+
+- `/` — public/customer home
+- `/products` — product catalogue
+- `/cart` — shopping cart
+- `/checkout` — checkout flow
+- `/account` — customer account, profile, orders, cart, and notifications
+- `/vendor` — approved-vendor dashboard and management tools
+- `/admin` — administrator dashboard and management tools
+
+Routes are lazy-loaded and protected through authentication, role, portal-access, customer, and vendor approval guards.
+
+## Project structure
+
+```text
+src/
+├── app/
+│   ├── core/                 # Guards, interceptors, models, services, and store
+│   ├── features/             # Feature modules for auth and e-commerce areas
+│   ├── shared/               # Shared layouts, components, directives, and utilities
+│   ├── app-routing.module.ts
+│   ├── app.component.ts
+│   └── app.module.ts
+├── environments/             # Environment-specific configuration
+├── assets/                   # Public static assets
+├── index.html
+├── main.ts
+└── styles.css
+```
+
+## Building for production
+
+Create the production bundle:
+
+```bash
+npm run build
+```
+
+The generated application will be available in `dist/train-ecom-frontend/browser/`.
+
+Before deployment, confirm that `apiBaseUrl` points to the intended deployed backend.
+
+## Running tests
+
+Run the unit test suite:
+
+```bash
+npm test
+```
+
+Angular CLI scaffolding help is available with:
+
+```bash
+npx ng help
+```
