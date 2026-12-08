@@ -1,0 +1,87 @@
+@import "@angular/material/prebuilt-themes/indigo-pink.css";
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: 'Montserrat', sans-serif;
+  color: #334155;
+  background-color: #f8fafc;
+  overflow-y: auto;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.cdk-overlay-container {
+  z-index: 9999 !important;
+}
+
+/* MDC SnackBar Color Customizations */
+.success-snackbar .mdc-snackbar__surface {
+  background-color: #2e7d32 !important;
+}
+.success-snackbar .mdc-snackbar__label {
+  color: #ffffff !important;
+}
+.success-snackbar .mdc-snackbar__actions button {
+  color: #ffffff !important;
+}
+
+.error-snackbar .mdc-snackbar__surface {
+  background-color: #d32f2f !important;
+}
+.error-snackbar .mdc-snackbar__label {
+  color: #ffffff !important;
+}
+.error-snackbar .mdc-snackbar__actions button {
+  color: #ffffff !important;
+}
+
+.info-snackbar .mdc-snackbar__surface {
+  background-color: #0288d1 !important;
+}
+.info-snackbar .mdc-snackbar__label {
+  color: #ffffff !important;
+}
+.info-snackbar .mdc-snackbar__actions button {
+  color: #ffffff !important;
+}
+
+.warning-snackbar .mdc-snackbar__surface {
+  background-color: #ed6c02 !important;
+}
+.warning-snackbar .mdc-snackbar__label {
+  color: #ffffff !important;
+}
+.warning-snackbar .mdc-snackbar__actions button {
+  color: #ffffff !important;
+}
+
+/* Global sticky header class for scrolling tables/lists */
+.sticky-top-section {
+  position: sticky;
+  top: 0;
+  margin-top: -20px;
+  padding-top: 20px;
+  background-color: #f8fafc;
+  z-index: 1000;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}

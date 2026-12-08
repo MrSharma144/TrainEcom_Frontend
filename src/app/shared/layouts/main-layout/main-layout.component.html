@@ -1,0 +1,54 @@
+<div class="layout-wrapper">
+  <app-side-panel #wishlistPanel type="WishList"></app-side-panel>
+  <app-side-panel #cartPanel type="Cart"></app-side-panel>
+  <app-side-panel #notificationPanel type="Notification"></app-side-panel>
+
+  <app-header
+    [showMenuButton]="shouldShowSidebar(userRole$ | async)"
+    (toggleSidebar)="toggleDrawer()"
+    (openWishlist)="wishlistPanel.open()"
+    (openCart)="cartPanel.open()"
+    (openNotification)="notificationPanel.open()"
+  >
+  </app-header>
+
+  <mat-sidenav-container
+    class="main-container"
+    [class.account-container]="isAccountRoute"
+  >
+    <mat-sidenav
+      #drawer
+      *ngIf="shouldShowSidebar(userRole$ | async)"
+      [mode]="(isMobile$ | async) ? 'over' : 'side'"
+      [opened]="isSidebarOpened"
+      (openedChange)="isSidebarOpened = $event"
+      [class.admin-sidebar]="isAdminRole$ | async"
+      [class.vendor-sidebar]="isVendorRole$ | async"
+      [class.customer-sidebar]="isCustomerRole$ | async"
+    >
+      <app-sidebar
+        [menuItems]="(menuItems$ | async) || []"
+        [sidebarType]="getSidebarType(userRole$ | async)"
+      >
+      </app-sidebar>
+    </mat-sidenav>
+
+    <mat-sidenav-content class="main-content">
+      <div class="content-wrapper">
+        <div
+          class="page-padding flex-grow-area"
+          [class.admin-page-padding]="
+            (isAdminRole$ | async) || (isVendorRole$ | async)
+          "
+          [class.customer-page-padding]="isCustomerRole$ | async"
+        >
+          <router-outlet></router-outlet>
+        </div>
+        <!-- Footer: only for customers/guests on public routes (not on /admin, /vendor, /account) -->
+        <app-footer
+          *ngIf="!(isManagementRole$ | async) && !isAccountRoute"
+        ></app-footer>
+      </div>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+</div>

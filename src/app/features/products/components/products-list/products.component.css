@@ -1,0 +1,94 @@
+
+.sticky-top-section {
+    position: sticky;
+    top: 0;
+    padding-top: 10px;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+:host ::ng-deep .product-filter-field .mat-mdc-text-field-wrapper,
+:host ::ng-deep .product-filter-field .mat-mdc-form-field-flex {
+    height: 44px;
+    min-height: 44px;
+}
+
+:host ::ng-deep .product-filter-field .mat-mdc-text-field-wrapper {
+    padding: 0 12px;
+}
+
+:host ::ng-deep .product-filter-field .mat-mdc-form-field-infix {
+    min-height: 44px;
+    padding-top: 0;
+    padding-bottom: 0;
+    display: flex;
+    align-items: center;
+}
+
+.product-toolbar-button {
+    height: 44px;
+    min-height: 44px;
+    max-height: 44px;
+    box-sizing: border-box;
+}
+
+.product-search-field {
+    width: min(100%, 320px);
+}
+
+@media (max-width: 575.98px) {
+    .product-search-field {
+        width: 100%;
+    }
+}
+
+.page-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.page-header h2{
+    margin: 0;
+    color: #333;
+}
+
+.table-container{
+    background: white;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.prodct-table{
+    width: 100%;
+}
+
+.price-text{
+    font-weight: bold;
+    color: #2e7d32;
+}
+
+.category-badge{
+    background-color: #e3f2fd;
+    color: #1565c0;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.product-image {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 4px;
+  display: block;
+  margin: 4px 0;
+}
+
+.no-image-text {
+  font-size: 12px;
+  color: #757575;
+  font-style: italic;
+}

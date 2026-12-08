@@ -1,0 +1,80 @@
+.wishlist-page {
+  font-family: "Poppins", "Inter", sans-serif;
+  color: #000;
+}
+
+.section-title {
+  font-size: 20px;
+  letter-spacing: 0.5px;
+}
+
+.action-btn {
+  border: 1px solid rgba(0, 0, 0, 0.5) !important;
+  border-radius: 4px !important;
+  color: #000 !important;
+  font-weight: 500 !important;
+  font-size: 14px !important;
+  padding: 8px 24px !important;
+  height: auto !important;
+  line-height: normal !important;
+  background-color: transparent !important;
+  transition: all 0.2s ease-in-out !important;
+}
+
+.action-btn:hover {
+  background-color: #000 !important;
+  color: #fff !important;
+  border-color: #000 !important;
+}
+
+.section-badge {
+  background-color: #db4444;
+  width: 16px;
+  height: 32px;
+  border-radius: 4px;
+}
+
+@media (max-width: 576px) {
+  .section-title {
+    font-size: 16px !important;
+  }
+  .action-btn {
+    font-size: 12px !important;
+    padding: 6px 12px !important;
+  }
+  .section-badge {
+    width: 12px !important;
+    height: 24px !important;
+  }
+}
+
+/* Container query setup */
+.wishlist-grid-container {
+  container-type: inline-size;
+  width: 100%;
+}
+
+.product-grid {
+ display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+  justify-content: start;
+}
+
+.product-grid-item,
+.product-grid-item app-product-card {
+  min-width: 0;
+  height: 100%;
+}
+
+@container (min-width: 1020px) {
+  .product-grid {
+   grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 768px) {
+  .product-grid {
+    gap: 1.5rem;
+  }
+}

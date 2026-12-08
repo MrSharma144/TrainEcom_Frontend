@@ -1,0 +1,28 @@
+.generator-card {
+  background-color: #ffffff;
+  border: 1px solid #f0f0f0 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04) !important;
+  max-width: 650px;
+  width: 100%;
+}
+
+.pdf-btn,
+.filter-btn,
+.clear-btn {
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+
+@media (max-width: 575.98px) {
+  .generator-card {
+    max-width: 100%;
+  }
+
+  .pdf-btn,
+  .filter-btn {
+    width: 100%;
+  }
+}

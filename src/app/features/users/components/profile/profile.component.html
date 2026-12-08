@@ -1,0 +1,121 @@
+<app-breadcrumb
+  [items]="profileBreadcrumbs"
+  *appRole="roleEnum.Customer"
+></app-breadcrumb>
+
+<ng-container *appRole="[roleEnum.Customer, roleEnum.Admin]">
+  <ng-container
+    *ngIf="{ loading: isLoading$ | async, error: error$ | async } as state"
+  >
+    <div class="profile-content">
+      <div *ngIf="state.loading" class="loading">
+        <mat-spinner diameter="30"></mat-spinner>
+        Loading profile...
+      </div>
+
+      <div
+        *ngIf="!state.loading && !state.error && userProfile"
+        class="content-card"
+      >
+        <div class="header-action" *ngIf="!isVendorPending()">
+          <h2>{{ isEditMode ? "Edit Profile" : "My Profile" }}</h2>
+          <button class="edit-btn" (click)="toggleEditMode()">
+            {{ isEditMode ? "Cancel" : "Edit Profile" }}
+          </button>
+        </div>
+
+        <div *ngIf="!isEditMode" class="view-mode">
+          <div class="profile-details">
+            <div class="detail-row">
+              <span class="label">Name:</span>
+              <span class="value text-break">{{ userProfile.name }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="label">Email:</span>
+              <span class="value text-break">{{ userProfile.email }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="label">Phone:</span>
+              <span class="value text-break"
+                >{{
+                  userProfile.phoneNumber &&
+                  !userProfile.phoneNumber.startsWith("+91")
+                    ? "+91 "
+                    : ""
+                }}{{ userProfile.phoneNumber }}</span
+              >
+            </div>
+
+            <!-- Customer Address Section -->
+            <ng-container *appRole="roleEnum.Customer">
+              <div class="address-section" *ngIf="userProfile.defaultAddress">
+                <div class="detail-row">
+                  <span class="label">Address:</span>
+                  <span class="value text-break">
+                    {{ userProfile.defaultAddress.addressLine1 }},
+                    {{
+                      userProfile.defaultAddress.addressLine2
+                        ? userProfile.defaultAddress.addressLine2 + ", "
+                        : ""
+                    }}
+                    {{ userProfile.defaultAddress.city }},
+                    {{ userProfile.defaultAddress.state }} -
+                    {{ userProfile.defaultAddress.postalCode }}
+                  </span>
+                </div>
+              </div>
+
+              <div class="address-section" *ngIf="!userProfile.defaultAddress">
+                <p>No default address set.</p>
+              </div>
+            </ng-container>
+          </div>
+
+          <div class="profile-Image-card">
+            <img
+              *ngIf="userProfile.profileImage"
+              [src]="userProfile.profileImage"
+              [alt]="userProfile.name"
+              class="profile-image"
+            />
+          </div>
+          <!-- placeholder image -->
+          <div
+            matTooltip="No profile image available"
+            matTooltipPosition="below"
+          >
+            <img
+              *ngIf="!userProfile.profileImage"
+              src="assets/profile-placeholder.jpg"
+              alt="No Image"
+              class="profile-image"
+            />
+          </div>
+        </div>
+
+        <app-profile-edit
+          *ngIf="isEditMode"
+          [userProfile]="userProfile"
+          (isCancleEdit)="toggleEditMode()"
+          (profileUpdated)="onProfileUpdated()"
+        ></app-profile-edit>
+      </div>
+
+      <div *ngIf="!state.loading && state.error" class="empty-state">
+        <h3 class="not-load">Oops! Could not load profile.</h3>
+        <p class="state-error">{{ state.error }}</p>
+        <button
+          class="btn-save"
+          style="margin-top: 15px"
+          (click)="fetchUserProfile()"
+        >
+          Retry
+        </button>
+      </div>
+    </div>
+  </ng-container>
+</ng-container>
+
+<ng-container *appRole="roleEnum.Vendor">
+  <app-vendor-profile></app-vendor-profile>
+</ng-container>

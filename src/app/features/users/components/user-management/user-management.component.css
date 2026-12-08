@@ -1,0 +1,54 @@
+.nav-pills .nav-link.active,
+.nav-pills .show > .nav-link {
+  background-color: #5389d9;
+}
+
+.sticky-top-section {
+  background-color: #ffffff;
+  padding-top: 15px;
+  padding-bottom: 10px;
+}
+
+:host ::ng-deep .user-search-field .mat-mdc-text-field-wrapper,
+:host ::ng-deep .user-search-field .mat-mdc-form-field-flex {
+  height: 48px;
+  min-height: 48px;
+}
+
+:host ::ng-deep .user-search-field .mat-mdc-text-field-wrapper {
+  padding: 0 12px;
+}
+
+:host ::ng-deep .user-search-field .mat-mdc-form-field-infix {
+  min-height: 48px;
+  padding-top: 0;
+  padding-bottom: 0;
+  display: flex;
+  align-items: center;
+}
+
+:host ::ng-deep .user-search-field .mat-mdc-notch-piece {
+  height: 48px;
+}
+
+.user-management-container {
+  overflow-x: clip;
+}
+
+.sticky-top-section ::ng-deep .mat-mdc-tab-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: #ffffff;
+}
+
+.custom-add-button {
+  height: 48px !important;
+}
+.request-btn{
+  white-space: nowrap;
+}
+
+.header-container{
+  padding: 15px;
+}

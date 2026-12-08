@@ -1,0 +1,170 @@
+.last-border-none:last-child {
+  border-bottom: none !important;
+}
+
+.card,
+mat-card {
+  transition: all 0.2s ease-in-out;
+}
+
+.object-fit-cover {
+  object-fit: cover;
+}
+
+.order-details-header {
+  min-height: 24px;
+}
+
+.order-details-back-button {
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  padding: 0 !important;
+  border-radius: 8px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.order-details-back-button:hover {
+  background-color: rgba(13, 110, 253, 0.08) !important;
+  box-shadow: 0 2px 8px rgba(13, 110, 253, 0.18);
+}
+
+.order-details-back-button mat-icon {
+  width: 20px !important;
+  height: 20px !important;
+  font-size: 20px !important;
+  line-height: 20px !important;
+  display: block;
+  margin: 0 !important;
+}
+
+/* Item Image constraint */
+.item-img-wrapper {
+  width: 56px;
+  height: 56px;
+  min-width: 56px;
+  max-width: 56px;
+  max-height: 56px;
+  border-radius: 8px;
+}
+
+/* Spinner & Button Alignment Fixes */
+.custom-spinner {
+  display: inline-block !important;
+  vertical-align: middle !important;
+  margin: 0 !important;
+}
+
+::ng-deep .custom-spinner circle {
+  stroke: #ffffff !important;
+}
+
+.cancel-btn {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Rate Product Borderless Button */
+.rate-product-btn {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  min-width: auto !important;
+  height: auto !important;
+  padding: 2px 6px !important;
+  line-height: 1.2 !important;
+}
+
+.rate-product-btn:hover {
+  background-color: rgba(13, 110, 253, 0.08) !important;
+  border-radius: 4px;
+}
+
+/* Delete Review Icon Button */
+.delete-review-btn {
+  background: transparent !important;
+  border: none !important;
+  cursor: pointer;
+  padding: 2px 4px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: #dc3545 !important;
+  transition: opacity 0.2s ease-in-out;
+}
+
+.delete-review-btn:hover {
+  opacity: 0.8;
+}
+
+.delete-review-btn mat-icon {
+  font-size: 18px !important;
+  width: 18px !important;
+  height: 18px !important;
+  line-height: 18px !important;
+}
+
+@media (max-width: 575.98px) {
+  .order-details-header {
+    gap: 0.375rem !important;
+  }
+
+  .order-details-back-button {
+    width: 28px !important;
+    height: 28px !important;
+    min-width: 28px !important;
+    border-radius: 6px !important;
+  }
+
+  .order-details-back-button mat-icon {
+    width: 18px !important;
+    height: 18px !important;
+    font-size: 18px !important;
+    line-height: 18px !important;
+  }
+
+  .products-card,
+  .address-card,
+  .payment-card,
+  .summary-card,
+  .customer-card,
+  .order-info-card {
+    padding: 0.85rem !important;
+  }
+
+  .item-img-wrapper {
+    width: 48px !important;
+    height: 48px !important;
+    min-width: 48px !important;
+  }
+
+  .rate-product-btn span {
+    font-size: 12px !important;
+  }
+}
+
+.icon-size {
+  width: 16px;
+  height: 16px;
+}
+
+.star-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+}
+
+.img-size {
+  max-width: calc(100% - 85px);
+}
+
+.product-name {
+  min-width: 0;
+}
